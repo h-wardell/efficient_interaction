@@ -1,0 +1,42 @@
+# pre-commit hooks for this repository.
+# Docs: https://pre-commit.com  |  CI: https://pre-commit.ci
+#
+# Local setup:
+#   pipx install pre-commit && pre-commit install
+#
+# Deliberately no formatter (black/ruff format) here: the existing scripts
+# were never formatted with one, so enabling it would produce a huge diff.
+# Add a formatter in a dedicated PR once you are ready to reformat everything.
+
+ci:
+  autofix_commit_msg: |
+    [pre-commit.ci] auto fixes from pre-commit.com hooks
+
+    for more information, see https://pre-commit.ci
+  autofix_prs: true
+  autoupdate_schedule: monthly
+  autoupdate_commit_msg: "[pre-commit.ci] pre-commit autoupdate"
+  skip: []
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ["--maxkb=5000"]
+      - id: check-ast
+      - id: debug-statements
+      - id: detect-private-key
+      - id: mixed-line-ending
+        args: ["--fix=lf"]
+
+  - repo: https://github.com/pre-commit-ci/pre-commit-ci-config
+    rev: v1.6.1
+    hooks:
+      - id: check-pre-commit-ci-config

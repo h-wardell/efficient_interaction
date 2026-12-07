@@ -1,0 +1,46 @@
+# CodeRabbit configuration
+# Docs: https://docs.coderabbit.ai/reference/configuration
+language: "en-US"
+early_access: false
+
+reviews:
+  profile: "chill"
+  request_changes_workflow: false
+  high_level_summary: true
+  high_level_summary_placeholder: "@coderabbitai summary"
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
+
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - main
+      - master
+
+  path_filters:
+    - "!**/*.gif"
+    - "!**/*.png"
+    - "!**/*.jpg"
+    - "!**/*.svg"
+    - "!**/*.pdf"
+    - "!**/__pycache__/**"
+    - "!**/.pytest_cache/**"
+    - "!docs/assets/**"
+
+  path_instructions:
+    - path: "docs/**"
+      instructions: >
+        Static HTML/CSS explainer page. Check that it stays self-contained
+        (no external CDN dependencies) and that the Chinese copy is untouched.
+    - path: "*.py"
+      instructions: >
+        Research script. Flag real bugs, unreachable branches and silent
+        exception swallowing; do not rename variables or restyle code.
+    - path: "requirements.txt"
+      instructions: >
+        Flag unpinned or known-vulnerable versions.
+
+chat:
+  auto_reply: true

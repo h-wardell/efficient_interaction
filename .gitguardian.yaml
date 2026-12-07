@@ -1,0 +1,20 @@
+version: 2
+
+# GitGuardian / ggshield secret-scanning configuration.
+# Docs: https://docs.gitguardian.com/ggshield-docs/configuration
+
+secret:
+  ignored_paths:
+    - "**/__pycache__/**"
+    - "**/.pytest_cache/**"
+    - "**/*.pyc"
+    - "**/*.gif"
+    - "**/*.png"
+    - "**/*.jpg"
+
+  # Add an allowance here only for a *known* false positive, e.g.
+  # ignored_matches:
+  #   - name: "notebook placeholder key"
+  #     match: "sk-test-PLACEHOLDER-not-a-real-key"
+
+verbose: false
