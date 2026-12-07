@@ -1,0 +1,9 @@
+{
+  "schedule": "weekly",
+  "aggressiveCompression": false,
+  "compressWiki": true,
+  "minKBReduced": 10,
+  "ignoredFiles": [
+    "docs/assets/**/*.svg"
+  ]
+}
